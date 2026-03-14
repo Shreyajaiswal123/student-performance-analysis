@@ -1,0 +1,24 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+data = pd.read_csv("students.csv")
+
+print("First 5 rows of dataset:")
+print(data.head())
+
+# Average marks
+print("\nAverage Marks:")
+print(data[['Math', 'Science', 'English']].mean())
+
+# Find topper
+topper = data.loc[data['Math'].idxmax()]
+print("\nTopper in Math:")
+print(topper)
+
+# Plot average marks
+data[['Math','Science','English']].mean().plot(kind='bar')
+
+plt.title("Average Marks in Subjects")
+plt.ylabel("Marks")
+plt.show()
